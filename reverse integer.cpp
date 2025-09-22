@@ -1,0 +1,23 @@
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int reverseInteger(int x) {
+    long long reversed = 0;
+    while (x != 0) {
+        int digit = x % 10;
+        reversed = reversed * 10 + digit;
+        x /= 10;
+        if (reversed > INT_MAX || reversed < INT_MIN) return 0;
+    }
+    return (int)reversed;
+}
+
+int main() {
+    int x;
+    cout << "Enter an integer: ";
+    cin >> x;
+    int result = reverseInteger(x);
+    cout << "Reversed integer: " << result << endl;
+    return 0;
+}
